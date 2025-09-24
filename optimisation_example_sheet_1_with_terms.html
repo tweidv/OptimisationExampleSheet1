@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimisation Example Sheet 1 - With Key Terms</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <style>
+         body {
+             font-family: 'Times New Roman', serif;
+             line-height: 1.6;
+             max-width: 1080px;
+             margin: 0 auto;
+             padding: 20px;
+             background-color: #f9f9f9;
+             color: #333;
+             font-size: 18px;
+         }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        
+        .problem {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 5px solid #3498db;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .problem h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .problem h3:before {
+            content: "Problem ";
+            font-weight: bold;
+        }
+        
+         ul, ol {
+             padding-left: 25px;
+             font-size: 1.1em;
+         }
+         
+         li {
+             margin: 8px 0;
+         }
+         
+         p {
+             font-size: 1.1em;
+         }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+         /* Underline styling for difficult terms */
+         .term {
+             text-decoration: underline;
+             text-decoration-color: #cccccc;
+             text-decoration-thickness: 2px;
+             text-underline-offset: 2px;
+             font-weight: 500;
+             position: relative;
+             cursor: help;
+         }
+        
+         /* Tooltip styling */
+         .tooltip {
+             position: absolute;
+             bottom: 100%;
+             left: 50%;
+             transform: translateX(-50%);
+             background-color: #2c3e50;
+             color: white;
+             padding: 12px 16px;
+             border-radius: 6px;
+             font-size: 1.0em;
+             z-index: 1000;
+             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+             margin-bottom: 8px;
+             max-width: 33vw;
+             width: max-content;
+             min-width: 200px;
+             line-height: 1.4;
+             display: none;
+         }
+        
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #2c3e50;
+            margin-top: -5px;
+        }
+        
+        .term:hover .tooltip {
+            display: block;
+        }
+        
+         /* Math equation styling */
+         .MathJax {
+             font-size: 1.1em !important;
+         }
+         
+         /* MathJax styling specifically for tooltips */
+         .tooltip .MathJax {
+             font-size: 1.2em !important;
+         }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Optimisation Example Sheet 1 - With Key Terms</h1>
+        
+        <div class="problem">
+            <h3>1</h3>
+            <p>Show that the set $\{x \in \mathbb{R}^n : Ax \leq b, x \geq 0\}$ is <span class="term" data-tooltip="Lecture 1: 16:19 - 18:33
+
+\textbf{Convex Set Definition:}
+A set $S \subseteq \mathbb{R}^n$ is convex if for any $x, y \in S$ and $\lambda \in [0,1]$, the point $\lambda x + (1-\lambda)y \in S$.
+
+\textbf{Key Properties:}
+• Line segment joining any two points lies entirely in the set
+• Examples: circles, squares, rectangles, half-spaces
+• Intersection of convex sets is convex
+• Linear constraints $Ax \leq b$ define convex sets">convex</span>.</p>
+        </div>
+        
+        <div class="problem">
+            <h3>2</h3>
+            <p>Let $X \subseteq \mathbb{R}^n$ be <span class="term" data-tooltip="Lecture 1: 16:19 - 18:33
+
+\textbf{Convex Set Definition:}
+A set $S \subseteq \mathbb{R}^n$ is convex if for any $x, y \in S$ and $\lambda \in [0,1]$, the point $\lambda x + (1-\lambda)y \in S$.
+
+\textbf{Key Properties:}
+• Line segment joining any two points lies entirely in the set
+• Examples: circles, squares, rectangles, half-spaces
+• Intersection of convex sets is convex
+• Linear constraints $Ax \leq b$ define convex sets">convex</span>. Show that the function $f : X \to \mathbb{R}$ is <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Convex Function Definition:}
+A function $f : X \to \mathbb{R}$ is convex if for any $x, y \in X$ and $\lambda \in [0,1]$:
+$$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Geometric Interpretation:}
+• Chord lies above or on the curve
+• Tangent line lies below the curve
+• U-shaped functions are convex
+• Single global minimum, no local minima">convex</span> if and only if the set $\{(x, y) \in X \times \mathbb{R} : f(x) \leq y\}$ is <span class="term" data-tooltip="Lecture 1: 16:19 - 18:33
+
+\textbf{Convex Set Definition:}
+A set $S \subseteq \mathbb{R}^n$ is convex if for any $x, y \in S$ and $\lambda \in [0,1]$, the point $\lambda x + (1-\lambda)y \in S$.
+
+\textbf{Key Properties:}
+• Line segment joining any two points lies entirely in the set
+• Examples: circles, squares, rectangles, half-spaces
+• Intersection of convex sets is convex
+• Linear constraints $Ax \leq b$ define convex sets">convex</span>.</p>
+        </div>
+        
+        <div class="problem">
+            <h3>3</h3>
+            <p>Suppose the $n$ functions $f_1, \ldots, f_n : X \to \mathbb{R}$ are <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Convex Function Definition:}
+A function $f : X \to \mathbb{R}$ is convex if for any $x, y \in X$ and $\lambda \in [0,1]$:
+$$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Geometric Interpretation:}
+• Chord lies above or on the curve
+• Tangent line lies below the curve
+• U-shaped functions are convex
+• Single global minimum, no local minima">convex</span>. Show that the function $g(x) = \max\{f_1(x), \ldots, f_n(x)\}$ is also <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Convex Function Definition:}
+A function $f : X \to \mathbb{R}$ is convex if for any $x, y \in X$ and $\lambda \in [0,1]$:
+$$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Geometric Interpretation:}
+• Chord lies above or on the curve
+• Tangent line lies below the curve
+• U-shaped functions are convex
+• Single global minimum, no local minima">convex</span>.</p>
+        </div>
+        
+        <div class="problem">
+            <h3>4</h3>
+            <p>Consider the <span class="term" data-tooltip="Lecture 1: 5:19 - 9:04
+
+\textbf{Optimization Problem Formulation:}
+$$\min_{x \in X} f(x) \text{ subject to } h_j(x) \leq b_j \text{ for } j = 1,\ldots,m$$
+
+\textbf{Key Components:}
+• \textbf{Objective function:} $f(x)$ - what we want to minimize
+• \textbf{Constraints:} $h_j(x) \leq b_j$ - restrictions on $x$
+• \textbf{Feasible set:} $\{x \in X : h_j(x) \leq b_j\}$
+• \textbf{Optimizer:} $x^*$ that achieves minimum
+• \textbf{Optimal value:} $f(x^*)$">optimization problem</span></p>
+            <p>$$\begin{align}
+            \text{minimize} \quad & f(x) \\
+            \text{subject to} \quad & h_j(x) \leq b_j \text{ for } 1 \leq j \leq m \\
+            & x \in X,
+            \end{align}$$</p>
+            <p>with <span class="term" data-tooltip="Lecture 4: 17:15 - 17:42
+
+\textbf{Value Function Definition:}
+$$\phi(b) = \min_{x \in X} f(x) \text{ subject to } h(x) = b$$
+
+\textbf{Key Properties:}
+• Maps constraint right-hand sides to optimal values
+• $\phi(b)$ = minimum value when constraints are $h(x) = b$
+• Connection to shadow prices: $\nabla \phi(b)$ gives marginal costs
+• Economic interpretation: how much does changing constraints cost?">value function</span> $\phi : \mathbb{R}^m \to \mathbb{R}$. Suppose that $X$ is a <span class="term" data-tooltip="Lecture 1: 16:19 - 18:33
+
+\textbf{Convex Set Definition:}
+A set $S \subseteq \mathbb{R}^n$ is convex if for any $x, y \in S$ and $\lambda \in [0,1]$, the point $\lambda x + (1-\lambda)y \in S$.
+
+\textbf{Key Properties:}
+• Line segment joining any two points lies entirely in the set
+• Examples: circles, squares, rectangles, half-spaces
+• Intersection of convex sets is convex
+• Linear constraints $Ax \leq b$ define convex sets">convex set</span>, and $f : \mathbb{R}^n \to \mathbb{R}$ is <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Convex Function Definition:}
+A function $f : X \to \mathbb{R}$ is convex if for any $x, y \in X$ and $\lambda \in [0,1]$:
+$$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Geometric Interpretation:}
+• Chord lies above or on the curve
+• Tangent line lies below the curve
+• U-shaped functions are convex
+• Single global minimum, no local minima">convex</span>, and the functions $h_j : \mathbb{R}^n \to \mathbb{R}$ are <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Convex Function Definition:}
+A function $f : X \to \mathbb{R}$ is convex if for any $x, y \in X$ and $\lambda \in [0,1]$:
+$$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Geometric Interpretation:}
+• Chord lies above or on the curve
+• Tangent line lies below the curve
+• U-shaped functions are convex
+• Single global minimum, no local minima">convex</span> for each $1 \leq j \leq m$. Show that the <span class="term" data-tooltip="Lecture 4: 17:15 - 17:42
+
+\textbf{Value Function Definition:}
+$$\phi(b) = \min_{x \in X} f(x) \text{ subject to } h(x) = b$$
+
+\textbf{Key Properties:}
+• Maps constraint right-hand sides to optimal values
+• $\phi(b)$ = minimum value when constraints are $h(x) = b$
+• Connection to shadow prices: $\nabla \phi(b)$ gives marginal costs
+• Economic interpretation: how much does changing constraints cost?">value function</span> $\phi$ is <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Convex Function Definition:}
+A function $f : X \to \mathbb{R}$ is convex if for any $x, y \in X$ and $\lambda \in [0,1]$:
+$$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Geometric Interpretation:}
+• Chord lies above or on the curve
+• Tangent line lies below the curve
+• U-shaped functions are convex
+• Single global minimum, no local minima">convex</span>.</p>
+        </div>
+        
+        <div class="problem">
+            <h3>5</h3>
+            <p>Suppose $f : X \to \mathbb{R}$ is <span class="term" data-tooltip="Lecture 1: 44:29 - 46:31
+
+\textbf{Twice-Differentiable Functions:}
+A function $f$ is twice-differentiable if all second partial derivatives exist and are continuous.
+
+\textbf{Hessian Matrix:}
+$$\nabla^2 f(x) = \begin{bmatrix} \frac{\partial^2 f}{\partial x_i \partial x_j} \end{bmatrix}$$
+
+\textbf{Key Properties:}
+• Symmetric matrix of second derivatives
+• Used in second-order conditions for convexity
+• Essential for Newton's method">twice-differentiable</span> and such that $\nabla^2 f(x)$ is <span class="term" data-tooltip="Lecture 1: 48:33 - 49:29
+
+\textbf{Positive Definite Matrix:}
+A matrix $A$ is positive definite if $x^T A x > 0$ for all $x \neq 0$.
+
+\textbf{Key Properties:}
+• All eigenvalues are positive
+• Implies strict convexity of quadratic forms
+• Used in second-order conditions
+• $A \succ 0$ notation">positive definite</span> for all $x \in X$. Show that $f$ is <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Strictly Convex Function:}
+A function $f$ is strictly convex if for $x \neq y$ and $\lambda \in (0,1)$:
+$$f(\lambda x + (1-\lambda)y) < \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Key Properties:}
+• Stronger than convexity
+• Unique global minimum
+• No flat regions
+• Hessian positive definite $\Rightarrow$ strictly convex">strictly convex</span>. Find an example where $f : \mathbb{R}^n \to \mathbb{R}$ is <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Strictly Convex Function:}
+A function $f$ is strictly convex if for $x \neq y$ and $\lambda \in (0,1)$:
+$$f(\lambda x + (1-\lambda)y) < \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Key Properties:}
+• Stronger than convexity
+• Unique global minimum
+• No flat regions
+• Hessian positive definite $\Rightarrow$ strictly convex">strictly convex</span>, but where $\nabla^2 f(x)$ is not <span class="term" data-tooltip="Lecture 1: 48:33 - 49:29
+
+\textbf{Positive Definite Matrix:}
+A matrix $A$ is positive definite if $x^T A x > 0$ for all $x \neq 0$.
+
+\textbf{Key Properties:}
+• All eigenvalues are positive
+• Implies strict convexity of quadratic forms
+• Used in second-order conditions
+• $A \succ 0$ notation">positive definite</span> for all $x \in \mathbb{R}^n$. [Consider the case $n = 1$.]</p>
+        </div>
+        
+        <div class="problem">
+            <h3>6</h3>
+            <p>Let $f(x) = x^2 + \cos x$ for all $x \in \mathbb{R}$, and consider the problem of <span class="term" data-tooltip="Lecture 1: 5:19 - 9:04
+
+\textbf{Minimization Problem:}
+Find $x^*$ such that $f(x^*) \leq f(x)$ for all $x \in X$.
+
+\textbf{Key Concepts:}
+• \textbf{Global minimum:} $f(x^*) = \min_{x \in X} f(x)$
+• \textbf{Local minimum:} $f(x^*) \leq f(x)$ in neighborhood
+• \textbf{First-order condition:} $\nabla f(x^*) = 0$ (if differentiable)
+• \textbf{Second-order condition:} $\nabla^2 f(x^*) \succeq 0$">minimizing</span> $f$.</p>
+            <ol type="a">
+                <li>Show that the unique <span class="term" data-tooltip="Lecture 1: 9:04 - 10:31
+
+\textbf{Minimizer Definition:}
+A point $x^*$ is a minimizer of $f$ if $f(x^*) \leq f(x)$ for all $x$.
+
+\textbf{Types of Minimizers:}
+• \textbf{Global minimizer:} optimal over entire domain
+• \textbf{Local minimizer:} optimal in neighborhood
+• \textbf{Unique minimizer:} only one global minimum exists
+• \textbf{Strict minimizer:} $f(x^*) < f(x)$ for $x \neq x^*$">minimizer</span> is $x^* = 0$.</li>
+                <li>Find constants $0 < m < M$ and $L > 0$ such that $m \leq f''(x) \leq M$ and $|f'''(x)| \leq L$ for all $x$.</li>
+                <li>Apply the <span class="term" data-tooltip="Lecture 2: 9:41 - 12:27
+
+\textbf{Gradient Descent Algorithm:}
+$$x_{k+1} = x_k - t \nabla f(x_k)$$
+
+\textbf{Key Properties:}
+• \textbf{Step size:} $t > 0$ controls convergence
+• \textbf{Descent direction:} $-\nabla f(x_k)$ points toward minimum
+• \textbf{Convergence:} $f(x_{k+1}) \leq f(x_k)$ (if $t$ chosen properly)
+• \textbf{Stopping criterion:} $\|\nabla f(x_k)\| \leq \epsilon$">gradient descent algorithm</span> with <span class="term" data-tooltip="Lecture 2: 12:27 - 15:14
+
+\textbf{Step Size Selection:}
+The parameter $t$ in gradient descent: $x_{k+1} = x_k - t \nabla f(x_k)$
+
+\textbf{Key Considerations:}
+• \textbf{Too large:} may diverge or oscillate
+• \textbf{Too small:} slow convergence
+• \textbf{Optimal:} $t = 1/\beta$ for $\beta$-smooth functions
+• \textbf{Adaptive:} can vary with iteration">step-size</span> $t = 1/M$ and <span class="term" data-tooltip="Lecture 3: 6:24 - 15:47
+
+\textbf{Newton's Method:}
+$$x_{k+1} = x_k - [\nabla^2 f(x_k)]^{-1} \nabla f(x_k)$$
+
+\textbf{Key Properties:}
+• \textbf{Second-order method:} uses Hessian information
+• \textbf{Quadratic convergence:} much faster than gradient descent
+• \textbf{Computational cost:} requires Hessian inverse
+• \textbf{One-dimensional:} $x_{k+1} = x_k - f'(x_k)/f''(x_k)$">Newton's method</span> as described in lectures. Starting with $x_0 = 1$, calculate $x_1$ and $x_2$ numerically in both cases. Tabulate $f(x_k) - f(x^*)$ for $k = 0, 1, 2$ for both methods. What do you observe?</li>
+                <li>Repeat part (c) with $x_0 = 2\pi$. What do you observe now?</li>
+            </ol>
+        </div>
+        
+        <div class="problem">
+            <h3>7</h3>
+            <p>Given constants $p > 1$ and $a_1, \ldots, a_n$ and $b \geq 0$, consider the problem</p>
+            <p>$$\begin{align}
+            \text{minimize} \quad & \sum_{i=1}^n a_i x_i \\
+            \text{subject to} \quad & \sum_{i=1}^n |x_i|^p \leq b.
+            \end{align}$$</p>
+            <ol type="a">
+                <li>Use the <span class="term" data-tooltip="Lecture 4: 6:23 - 7:20
+
+\textbf{Lagrange Multiplier Method:}
+1. Form Lagrangian: $L(x,\lambda) = f(x) + \lambda^T h(x)$
+2. Find critical points: $\nabla_x L(x,\lambda) = 0$
+3. Solve for $x^*(\lambda)$
+4. Adjust $\lambda$ to satisfy constraints
+
+\textbf{Key Insight:}
+• Transforms constrained problem to unconstrained
+• $\lambda$ represents shadow prices
+• Works when strong duality holds">Lagrange multiplier method</span> to solve the problem.</li>
+                <li>Find the <span class="term" data-tooltip="Lecture 4: 17:15 - 17:42
+
+\textbf{Value Function Definition:}
+$$\phi(b) = \min_{x \in X} f(x) \text{ subject to } h(x) = b$$
+
+\textbf{Key Properties:}
+• Maps constraint right-hand sides to optimal values
+• $\phi(b)$ = minimum value when constraints are $h(x) = b$
+• Connection to shadow prices: $\nabla \phi(b)$ gives marginal costs
+• Economic interpretation: how much does changing constraints cost?">value function</span> $\varphi(b)$ of this problem. Show that $\varphi$ is <span class="term" data-tooltip="Lecture 1: 18:58 - 22:32
+
+\textbf{Convex Function Definition:}
+A function $f : X \to \mathbb{R}$ is convex if for any $x, y \in X$ and $\lambda \in [0,1]$:
+$$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+
+\textbf{Geometric Interpretation:}
+• Chord lies above or on the curve
+• Tangent line lies below the curve
+• U-shaped functions are convex
+• Single global minimum, no local minima">convex</span>.</li>
+                <li>Find the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual problem</span> and show that <span class="term" data-tooltip="Lecture 4: 13:21 - 13:39
+
+\textbf{Strong Duality:}
+$$\min_x f(x) = \max_\lambda g(\lambda)$$
+
+\textbf{Key Properties:}
+• Primal and dual optimal values are equal
+• Equivalent to: Lagrange method works
+• Equivalent to: supporting hyperplane exists
+• Holds for convex problems">strong duality</span> holds.</li>
+            </ol>
+        </div>
+        
+        <div class="problem">
+            <h3>8</h3>
+            <p>Suppose $0 < a_1 < a_2 < \cdots < a_n$. Show how to solve the problem</p>
+            <p>$$\begin{align}
+            \text{minimize} \quad & \sum_{i=1}^n \frac{1}{a_i + x_i} \\
+            \text{subject to} \quad & \sum_{i=1}^n x_i = b, \quad x_i \geq 0 \text{ for } 1 \leq i \leq n.
+            \end{align}$$</p>
+        </div>
+        
+        <div class="problem">
+            <h3>9</h3>
+            <p>Given constants $b_1, b_2$ such that $b_1 - e^{-b_2} \geq 0$ use the <span class="term" data-tooltip="Lecture 4: 6:23 - 7:20">Lagrangian method</span> to</p>
+            <p>$$\begin{align}
+            \text{minimize} \quad & -2\tan^{-1} x_1 - x_2 \\
+            \text{subject to} \quad & x_1 + x_2 \leq b_1 \\
+            & -\log x_2 \leq b_2 \\
+            & x_1, x_2 \geq 0.
+            \end{align}$$</p>
+            <p>[Hint: There will be two cases to check depending the constants $b_1$ and $b_2$.]</p>
+        </div>
+        
+        <div class="problem">
+            <h3>10</h3>
+            <p>Given a $m \times n$ matrix $A$ and a vector $b \in \mathbb{R}^n$, prove that $x_0$ is an <span class="term" data-tooltip="Lecture 4: 29:08 - 29:48
+
+\textbf{Extreme Point Definition:}
+A point $x$ is an extreme point of set $S$ if it cannot be written as a convex combination of two other points in $S$.
+
+\textbf{Mathematical Definition:}
+$x$ is extreme if $x = \lambda y + (1-\lambda)z$ with $y,z \in S$ and $\lambda \in (0,1)$ implies $x = y = z$.
+
+\textbf{Key Properties:}
+• Cannot be written as convex combination
+• Examples: corners of triangle, vertices of polytope
+• Linear functions maximized at extreme points
+• Finite number in polytopes">extreme point</span> of the set $\{x \in \mathbb{R}^n : Ax \leq b, x \geq 0\}$ if and only if $\begin{pmatrix} x_0 \\ z_0 \end{pmatrix}$ is an <span class="term" data-tooltip="Lecture 4: 29:08 - 29:48
+
+\textbf{Extreme Point Definition:}
+A point $x$ is an extreme point of set $S$ if it cannot be written as a convex combination of two other points in $S$.
+
+\textbf{Mathematical Definition:}
+$x$ is extreme if $x = \lambda y + (1-\lambda)z$ with $y,z \in S$ and $\lambda \in (0,1)$ implies $x = y = z$.
+
+\textbf{Key Properties:}
+• Cannot be written as convex combination
+• Examples: corners of triangle, vertices of polytope
+• Linear functions maximized at extreme points
+• Finite number in polytopes">extreme point</span> of the set</p>
+            <p>$$\left\{\begin{pmatrix} x \\ z \end{pmatrix} \in \mathbb{R}^{n+m} : Ax + z = b, x \geq 0, z \geq 0\right\},$$</p>
+            <p>where $z_0 = b - Ax_0$.</p>
+        </div>
+        
+        <div class="problem">
+            <h3>11</h3>
+            <p>Consider the following problems:</p>
+            <ol type="a">
+                <li>minimize $c^T x$ subject to $Ax = b$</li>
+                <li>minimize $c^T x$ subject to $Ax \leq b$</li>
+                <li>minimize $c^T x$ subject to $Ax = b, x \geq 0$</li>
+                <li>minimize $c^T x$ subject to $Ax \leq b, x \geq 0$</li>
+            </ol>
+            <p>In each case</p>
+            <ol type="i">
+                <li>Find the set $\Lambda$ of values for the <span class="term" data-tooltip="Lecture 4: 6:43 - 7:14
+
+\textbf{Lagrange Multipliers:}
+The variables $\lambda$ in the Lagrangian $L(x,\lambda) = f(x) + \lambda^T h(x)$.
+
+\textbf{Key Properties:}
+• Represent shadow prices of constraints
+• $\lambda_i$ = marginal cost of constraint $i$
+• Set $\Lambda$ = values where Lagrangian has finite minimum
+• Economic interpretation: willingness to pay for constraint relaxation">Lagrange multipliers</span> $\lambda$ for which the <span class="term" data-tooltip="Lecture 4: 8:24 - 8:40
+
+\textbf{Lagrangian Function:}
+$$L(x,\lambda) = f(x) + \lambda^T h(x)$$
+
+\textbf{Key Properties:}
+• Combines objective and constraints
+• $\lambda$ = Lagrange multipliers (shadow prices)
+• Critical points: $\nabla_x L(x,\lambda) = 0$
+• Dual function: $g(\lambda) = \min_x L(x,\lambda)$">Lagrangian</span> has a finite minimum.</li>
+                <li>For each value of $\lambda \in \Lambda$ calculate the minimum of the <span class="term" data-tooltip="Lecture 4: 8:24 - 8:40
+
+\textbf{Lagrangian Function:}
+$$L(x,\lambda) = f(x) + \lambda^T h(x)$$
+
+\textbf{Key Properties:}
+• Combines objective and constraints
+• $\lambda$ = Lagrange multipliers (shadow prices)
+• Critical points: $\nabla_x L(x,\lambda) = 0$
+• Dual function: $g(\lambda) = \min_x L(x,\lambda)$">Lagrangian</span> and write down the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual problem</span>.</li>
+                <li>Write down the <span class="term" data-tooltip="Lecture 4: 9:26 - 9:39
+
+\textbf{Necessary and Sufficient Conditions for Optimality:}
+1. \textbf{Primal feasibility:} $h(x^*) = b$, $x^* \in X$
+2. \textbf{Dual feasibility:} $\lambda^* \in \Lambda$
+3. \textbf{Complementary slackness:} $\lambda_i^* h_i(x^*) = 0$
+
+\textbf{Key Insight:}
+• All three conditions must hold at optimum
+• Equivalent to KKT conditions
+• Provides certificate of optimality">necessary and sufficient conditions for optimality</span>.</li>
+                <li>Verify that the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual of the dual</span> is the <span class="term" data-tooltip="Lecture 4: 8:07 - 8:13
+
+\textbf{Primal Problem:}
+$$\min_{x \in X} f(x) \text{ subject to } h(x) = b$$
+
+\textbf{Key Properties:}
+• Original optimization problem
+• Constrained minimization
+• Dual of dual = primal (under regularity)
+• Foundation of duality theory">primal problem</span>.</li>
+            </ol>
+        </div>
+        
+        <div class="problem">
+            <h3>12</h3>
+            <p>Suppose that a <span class="term" data-tooltip="Lecture 4: 10:49 - 11:17
+
+\textbf{Linear Programming Problem:}
+$$\min_{x} c^T x \text{ subject to } Ax \leq b, x \geq 0$$
+
+\textbf{Key Components:}
+• \textbf{Objective:} linear function $c^T x$
+• \textbf{Constraints:} linear inequalities $Ax \leq b$
+• \textbf{Non-negativity:} $x \geq 0$
+• \textbf{Feasible region:} polytope (convex polyhedron)
+• \textbf{Optimal solution:} at extreme point">linear programming problem</span> is written in the two equivalent forms</p>
+            <p>$$\text{minimize} \quad c^T x \text{ subject to } Ax \leq b, x \geq 0,$$</p>
+            <p>where $A$ is an $m \times n$ matrix, $c, x \in \mathbb{R}^n$; and</p>
+            <p>$$\text{minimize} \quad c_e^T x_e \text{ subject to } A_e x_e = b, x_e \geq 0,$$</p>
+            <p>where, after the addition of <span class="term" data-tooltip="Lecture 4: 11:34 - 11:48
+
+\textbf{Slack Variables:}
+Variables added to convert inequalities to equalities.
+
+\textbf{Example:}
+$Ax \leq b$ becomes $Ax + s = b$ where $s \geq 0$
+
+\textbf{Key Properties:}
+• $s_i = b_i - (Ax)_i$ measures constraint slack
+• $s_i = 0$ means constraint is tight
+• Standard form: all constraints are equalities
+• Dimension increases: $n$ variables $\to$ $n+m$ variables">slack variables</span> and the extension of the matrix $A$ and vector $c$ in the appropriate way, $A_e$ is $m \times (n+m)$, and $c_e, x_e \in \mathbb{R}^{n+m}$. Use your answers to the previous question to write down the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual problem</span> to both versions of the problem and show that the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual problems</span> are equivalent to each other.</p>
+        </div>
+        
+        <div class="problem">
+            <h3>13</h3>
+            <p>Consider the (<span class="term" data-tooltip="Lecture 4: 8:07 - 8:13
+
+\textbf{Primal Problem:}
+$$\min_{x \in X} f(x) \text{ subject to } h(x) = b$$
+
+\textbf{Key Properties:}
+• Original optimization problem
+• Constrained minimization
+• Dual of dual = primal (under regularity)
+• Foundation of duality theory">primal</span>) <span class="term" data-tooltip="Lecture 4: 10:49 - 11:17
+
+\textbf{Linear Programming Problem:}
+$$\min_{x} c^T x \text{ subject to } Ax \leq b, x \geq 0$$
+
+\textbf{Key Components:}
+• \textbf{Objective:} linear function $c^T x$
+• \textbf{Constraints:} linear inequalities $Ax \leq b$
+• \textbf{Non-negativity:} $x \geq 0$
+• \textbf{Feasible region:} polytope (convex polyhedron)
+• \textbf{Optimal solution:} at extreme point">linear programming problem</span></p>
+            <p>$$\begin{align}
+            P: \quad \text{minimize} \quad & -x_1 - x_2 \\
+            \text{subject to} \quad & 2x_1 + x_2 \leq 4 \\
+            & x_1 + 2x_2 \leq 4 \\
+            & x_1 - x_2 \leq 1 \\
+            & x_1, x_2 \geq 0
+            \end{align}$$</p>
+            <ol type="i">
+                <li>Solve $P$ graphically in the $x_1$-$x_2$ plane.</li>
+                <li>Introduce <span class="term" data-tooltip="Lecture 4: 11:34 - 11:48
+
+\textbf{Slack Variables:}
+Variables added to convert inequalities to equalities.
+
+\textbf{Example:}
+$Ax \leq b$ becomes $Ax + s = b$ where $s \geq 0$
+
+\textbf{Key Properties:}
+• $s_i = b_i - (Ax)_i$ measures constraint slack
+• $s_i = 0$ means constraint is tight
+• Standard form: all constraints are equalities
+• Dimension increases: $n$ variables $\to$ $n+m$ variables">slack variables</span> $x_3, x_4, x_5$ and write the problem in <span class="term" data-tooltip="Lecture 4: 11:17 - 11:25
+
+\textbf{Standard Form:}
+$$\min_{x} c^T x \text{ subject to } Ax = b, x \geq 0$$
+
+\textbf{Key Properties:}
+• All constraints are equalities
+• All variables are non-negative
+• Easier for algorithms (simplex method)
+• Can convert any LP to standard form">standard form</span>. How many <span class="term" data-tooltip="Lecture 4: 30:42 - 31:18
+
+\textbf{Basic Solutions:}
+Solutions with at most $m$ non-zero components where $m$ = number of constraints.
+
+\textbf{Key Properties:}
+• Set $n-m$ variables to zero
+• Solve system for remaining $m$ variables
+• Number of basic solutions: $\binom{n}{m}$
+• Basic feasible solutions = extreme points">basic solutions</span> of the constraints are there? Determine the values of $x = (x_1, \ldots, x_5)^T$ and of the <span class="term" data-tooltip="Lecture 1: 5:19 - 9:04
+
+\textbf{Objective Function:}
+The function $f(x)$ we want to minimize in the optimization problem.
+
+\textbf{Key Properties:}
+• What we're trying to optimize
+• Linear in LP: $c^T x$
+• Non-linear in general optimization
+• Value at optimum = optimal value">objective function</span> at each of the <span class="term" data-tooltip="Lecture 4: 30:42 - 31:18
+
+\textbf{Basic Solutions:}
+Solutions with at most $m$ non-zero components where $m$ = number of constraints.
+
+\textbf{Key Properties:}
+• Set $n-m$ variables to zero
+• Solve system for remaining $m$ variables
+• Number of basic solutions: $\binom{n}{m}$
+• Basic feasible solutions = extreme points">basic solutions</span>. Which of the <span class="term" data-tooltip="Lecture 4: 30:42 - 31:18
+
+\textbf{Basic Solutions:}
+Solutions with at most $m$ non-zero components where $m$ = number of constraints.
+
+\textbf{Key Properties:}
+• Set $n-m$ variables to zero
+• Solve system for remaining $m$ variables
+• Number of basic solutions: $\binom{n}{m}$
+• Basic feasible solutions = extreme points">basic solutions</span> are <span class="term" data-tooltip="Lecture 1: 8:32 - 9:04
+
+\textbf{Feasible Solution:}
+A solution that satisfies all constraints.
+
+\textbf{Key Properties:}
+• Satisfies $Ax = b$ and $x \geq 0$
+• Lies in feasible region
+• Can be optimal or not
+• Feasible set = intersection of constraint sets">feasible</span>? Are all the <span class="term" data-tooltip="Lecture 4: 30:42 - 31:18
+
+\textbf{Basic Solutions:}
+Solutions with at most $m$ non-zero components where $m$ = number of constraints.
+
+\textbf{Key Properties:}
+• Set $n-m$ variables to zero
+• Solve system for remaining $m$ variables
+• Number of basic solutions: $\binom{n}{m}$
+• Basic feasible solutions = extreme points">basic solutions</span> <span class="term" data-tooltip="Lecture 7: 6:19 - 6:32
+
+\textbf{Non-Degenerate:}
+A basic feasible solution is non-degenerate if exactly $m$ variables are positive.
+
+\textbf{Key Properties:}
+• No ties in ratio test
+• Unique basic solution
+• Simplex method moves to adjacent vertex
+• Degenerate solutions can cause cycling">non-degenerate</span>?</li>
+                <li>Write down the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual problem</span> in inequality form with variables $\lambda_1, \lambda_2$ and $\lambda_3$; add <span class="term" data-tooltip="Lecture 4: 11:34 - 11:48
+
+\textbf{Slack Variables:}
+Variables added to convert inequalities to equalities.
+
+\textbf{Example:}
+$Ax \leq b$ becomes $Ax + s = b$ where $s \geq 0$
+
+\textbf{Key Properties:}
+• $s_i = b_i - (Ax)_i$ measures constraint slack
+• $s_i = 0$ means constraint is tight
+• Standard form: all constraints are equalities
+• Dimension increases: $n$ variables $\to$ $n+m$ variables">slack variables</span> $\lambda_4$ and $\lambda_5$ and determine the values of $\lambda = (\lambda_1, \ldots, \lambda_5)^T$ and of the <span class="term" data-tooltip="Lecture 4: 8:20 - 8:40
+
+\textbf{Dual Objective Function:}
+$$g(\lambda) = \min_x L(x,\lambda) = \min_x [f(x) + \lambda^T h(x)]$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual objective function</span> at each of the <span class="term" data-tooltip="Lecture 4: 30:42 - 31:18
+
+\textbf{Basic Solutions:}
+Solutions with at most $m$ non-zero components where $m$ = number of constraints.
+
+\textbf{Key Properties:}
+• Set $n-m$ variables to zero
+• Solve system for remaining $m$ variables
+• Number of basic solutions: $\binom{n}{m}$
+• Basic feasible solutions = extreme points">basic solutions</span> to the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual</span>. Which of these are <span class="term" data-tooltip="Lecture 1: 8:32 - 9:04
+
+\textbf{Feasible Solution:}
+A solution that satisfies all constraints.
+
+\textbf{Key Properties:}
+• Satisfies $Ax = b$ and $x \geq 0$
+• Lies in feasible region
+• Can be optimal or not
+• Feasible set = intersection of constraint sets">feasible</span> for the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual</span>?</li>
+                <li>Show that for each <span class="term" data-tooltip="Lecture 4: 30:42 - 31:18
+
+\textbf{Basic Solutions:}
+Solutions with at most $m$ non-zero components where $m$ = number of constraints.
+
+\textbf{Key Properties:}
+• Set $n-m$ variables to zero
+• Solve system for remaining $m$ variables
+• Number of basic solutions: $\binom{n}{m}$
+• Basic feasible solutions = extreme points">basic solution</span> $x$ to the problem $P$ there is exactly one <span class="term" data-tooltip="Lecture 4: 30:42 - 31:18
+
+\textbf{Basic Solutions:}
+Solutions with at most $m$ non-zero components where $m$ = number of constraints.
+
+\textbf{Key Properties:}
+• Set $n-m$ variables to zero
+• Solve system for remaining $m$ variables
+• Number of basic solutions: $\binom{n}{m}$
+• Basic feasible solutions = extreme points">basic solution</span> $\lambda$ to the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual</span> giving the same values of the <span class="term" data-tooltip="Lecture 4: 8:07 - 8:13
+
+\textbf{Primal Problem:}
+$$\min_{x \in X} f(x) \text{ subject to } h(x) = b$$
+
+\textbf{Key Properties:}
+• Original optimization problem
+• Constrained minimization
+• Dual of dual = primal (under regularity)
+• Foundation of duality theory">primal</span> and <span class="term" data-tooltip="Lecture 4: 8:20 - 8:40
+
+\textbf{Dual Objective Function:}
+$$g(\lambda) = \min_x L(x,\lambda) = \min_x [f(x) + \lambda^T h(x)]$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual objective functions</span> and satisfying <span class="term" data-tooltip="Lecture 4: 9:26 - 9:31
+
+\textbf{Complementary Slackness:}
+$$\lambda_i^* h_i(x^*) = 0 \text{ for all } i$$
+
+\textbf{Key Properties:}
+• If constraint is slack ($h_i(x^*) < b_i$), then $\lambda_i^* = 0$
+• If $\lambda_i^* > 0$, then constraint is tight ($h_i(x^*) = b_i$)
+• Part of optimality conditions
+• Economic interpretation: only tight constraints have shadow prices">complementary slackness</span> ($\lambda_i x_{i+2} = 0, i = 1, 2, 3$ and $x_j \lambda_{j+3} = 0, j = 1, 2$). For how many of these matched pairs $(x, \lambda)$ is $x$ <span class="term" data-tooltip="Lecture 1: 8:32 - 9:04
+
+\textbf{Feasible Solution:}
+A solution that satisfies all constraints.
+
+\textbf{Key Properties:}
+• Satisfies $Ax = b$ and $x \geq 0$
+• Lies in feasible region
+• Can be optimal or not
+• Feasible set = intersection of constraint sets">feasible</span> for the <span class="term" data-tooltip="Lecture 4: 8:07 - 8:13
+
+\textbf{Primal Problem:}
+$$\min_{x \in X} f(x) \text{ subject to } h(x) = b$$
+
+\textbf{Key Properties:}
+• Original optimization problem
+• Constrained minimization
+• Dual of dual = primal (under regularity)
+• Foundation of duality theory">primal problem</span> and $\lambda$ <span class="term" data-tooltip="Lecture 1: 8:32 - 9:04
+
+\textbf{Feasible Solution:}
+A solution that satisfies all constraints.
+
+\textbf{Key Properties:}
+• Satisfies $Ax = b$ and $x \geq 0$
+• Lies in feasible region
+• Can be optimal or not
+• Feasible set = intersection of constraint sets">feasible</span> for the <span class="term" data-tooltip="Lecture 4: 8:56 - 9:18
+
+\textbf{Dual Problem:}
+$$\max_{\lambda} g(\lambda) \text{ where } g(\lambda) = \min_x L(x,\lambda)$$
+
+\textbf{Key Properties:}
+• Always concave (easier to maximize)
+• Provides lower bound on primal
+• $g(\lambda) \leq f(x)$ for any feasible $x, \lambda$
+• Connection to shadow prices">dual</span>?</li>
+                <li>On Example Sheet 2 you will be asked to solve this problem using the <span class="term" data-tooltip="Lecture 7: 11:16 - 16:25
+
+\textbf{Simplex Algorithm:}
+Iterative method to solve linear programs by moving between extreme points.
+
+\textbf{Key Steps:}
+1. Start at basic feasible solution
+2. Check optimality (reduced costs $\geq 0$)
+3. Choose entering variable (negative reduced cost)
+4. Choose leaving variable (ratio test)
+5. Pivot to new basic feasible solution
+6. Repeat until optimal
+
+\textbf{Key Properties:}
+• Moves between adjacent extreme points
+• Guaranteed to find optimum (if exists)
+• Exponential worst-case complexity
+• Very efficient in practice">simplex algorithm</span>. Initially, there are two possible choices of <span class="term" data-tooltip="Lecture 7: 15:18 - 15:23
+
+\textbf{Pivot Column:}
+The column corresponding to the entering variable in simplex method.
+
+\textbf{Selection Rule:}
+• Choose variable with most negative reduced cost
+• Alternative: choose first negative reduced cost
+• Affects convergence speed
+• No optimal rule exists">pivot column</span>. Which will be the better choice if you wish to make the smallest number steps to reach the optimum?</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+         // Function to create tooltips with LaTeX support
+         function createTooltips() {
+             const terms = document.querySelectorAll('.term[data-tooltip]');
+             
+             terms.forEach(term => {
+                 const tooltipContent = term.getAttribute('data-tooltip');
+                 
+                 // Create tooltip div
+                 const tooltip = document.createElement('div');
+                 tooltip.className = 'tooltip';
+                 
+                 // Process LaTeX text commands before MathJax
+                 let processedContent = tooltipContent
+                     .replace(/\\textbf\{([^}]+)\}/g, '<strong>$1</strong>')
+                     .replace(/\\text\{([^}]+)\}/g, '$1')
+                     .replace(/\n/g, '<br>');
+                 
+                 tooltip.innerHTML = processedContent;
+                 
+                 // Append tooltip to term
+                 term.appendChild(tooltip);
+                 
+                 // Remove data-tooltip attribute to avoid duplication
+                 term.removeAttribute('data-tooltip');
+             });
+             
+             // Re-render MathJax after tooltips are created
+             if (window.MathJax) {
+                 MathJax.typesetPromise();
+             }
+         }
+        
+        // Initialize tooltips when page loads
+        document.addEventListener('DOMContentLoaded', createTooltips);
+        
+        // Also initialize when MathJax is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.MathJax) {
+                MathJax.startup.promise.then(() => {
+                    createTooltips();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
